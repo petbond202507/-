@@ -1,0 +1,336 @@
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBond</title>
+
+  <style>
+  /* ================================
+     💛 PetBond Webサイト
+     ================================ */
+
+  body {
+    margin: 0;
+    font-family: "Noto Sans JP", sans-serif;
+    background: #fffbea;
+    color: #333;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #ffe26a;
+    color: #444;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+
+  .nav li {
+    margin: 0 1rem;
+  }
+
+  .nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .hero {
+    background: url("https://placehold.jp/fcf3c4/fff/1200x600.png?text=PetBond") center/cover no-repeat;
+    color: #333;
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+
+  .hero-content {
+    background: rgba(255, 255, 255, 0.8);
+    display: inline-block;
+    padding: 2rem;
+    border-radius: 12px;
+  }
+
+  /* 🌟 アニメーション付きボタン */
+  .btn {
+    display: inline-block;
+    background: #ffd35c;
+    color: #333;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 30px;
+    margin-top: 1rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 211, 92, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: softBounce 2.5s infinite ease-in-out;
+  }
+
+  /* やさしく弾むアニメーション */
+  @keyframes softBounce {
+    0%, 100% { transform: translateY(0); box-shadow: 0 5px 15px rgba(255,211,92,0.6); }
+    50% { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(255,211,92,0.8); }
+  }
+
+  .btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 10px 20px rgba(255, 211, 92, 0.8);
+  }
+
+  .section {
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .section h2 {
+    color: #444;
+    border-bottom: 2px solid #ffd35c;
+    display: inline-block;
+    padding-bottom: 0.3rem;
+  }
+
+  .service-items {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .item {
+    width: 300px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1rem;
+  }
+
+  .item img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    margin-top: 1rem;
+  }
+
+  form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  input, textarea {
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+
+  button {
+    background: #ffd35c;
+    color: #333;
+    border: none;
+    padding: 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+
+  footer {
+    text-align: center;
+    background: #fff2b5;
+    padding: 1rem;
+    margin-top: 2rem;
+    color: #555;
+  }
+
+  /* ================================
+     💡 浮遊ボタン
+     ================================ */
+
+  .floating-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .fab-icon {
+    background-color: #ff5722;
+    color: white;
+    font-size: 24px;
+    padding: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+
+  .fab-icon:hover {
+    transform: scale(1.1);
+  }
+
+  .fab-menu {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .fab-menu.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .fab-menu a {
+    margin-bottom: 10px;
+    padding: 12px 18px;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .fab-menu a.phone { background-color: #28a745; }
+  .fab-menu a.line { background-color: #00c300; }
+  .fab-menu a.mail { background-color: #007bff; }
+
+  .fab-menu a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+  }
+
+  @media (max-width: 768px) {
+    .fab-menu a {
+        font-size: 18px;
+        padding: 14px 20px;
+    }
+  }
+
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="logo">PetBond</h1>
+    <nav class="nav">
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#service">サービス内容</a></li>
+        <li><a href="#area">対応エリア</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>大切な家族を、いつでもどこへでも</h2>
+      <p>ペット専用の快適な車両で、心をこめて運送いたします。</p>
+      <a href="#contact" class="btn">今すぐ問い合わせる</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>私たちについて</h2>
+    <p>
+      「PetBond」は、代表・木暮陵弥の経験からワンちゃん・ネコちゃんをはじめ、さまざまな動物たちを安全・快適に行きたいところへお届けするために始まりました。  
+      飼い主さまの気持ちに寄り添い、丁寧な対応を心がけています。
+    </p>
+  </section>
+
+  <section id="service" class="section">
+    <h2>サービス内容</h2>
+    <div class="service-items">
+      <div class="item">
+        <img src="https://placehold.jp/300x200.png" alt="送迎サービス">
+        <h3>ペット送迎</h3>
+        <p>トリミング・動物病院・引越し先などへの送迎を行います。</p>
+      </div>
+      <div class="item">
+        <img src="https://placehold.jp/300x200.png" alt="長距離運送">
+        <h3>長距離運送</h3>
+        <p>県外・遠方へのペット運送にも対応しております。</p>
+      </div>
+      <div class="item">
+        <img src="https://placehold.jp/300x200.png" alt="緊急対応">
+        <h3>緊急対応</h3>
+        <p>急な用事や体調不良時にも、迅速・丁寧に対応いたします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" class="section">
+    <h2>対応エリア</h2>
+    <p>大阪・京都・兵庫など関西圏を中心に全国対応可能です。</p>
+    <iframe src="https://maps.google.com/maps?q=tokyo&t=&z=8&ie=UTF8&iwloc=&output=embed"></iframe>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>お問い合わせ</h2>
+    <p>ご予約・ご相談はお気軽にどうぞ。</p>
+    <form id="contactForm">
+      <input type="text" placeholder="お名前" required>
+      <input type="email" placeholder="メールアドレス" required>
+      <textarea placeholder="メッセージを入力してください"></textarea>
+      <button type="submit">送信</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 PetBond. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 浮遊ボタン -->
+  <div class="floating-button">
+    <div class="fab-icon">💬</div>
+    <div class="fab-menu">
+      <a href="tel:09070191710" class="phone">📞 電話</a>
+      <a href="https://line.me/R/ti/p/@068dhhgr" target="_blank" class="line">💬 LINE</a>
+      <a href="mailto:gtr.champion.rise@icloud.com?subject=お問い合わせ&body=お問合せありがとうございます" class="mail">✉️ メール</a>
+    </div>
+  </div>
+
+  <script>
+  // お問い合わせフォーム送信
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    alert("お問い合わせありがとうございます！送信が完了しました。担当のものがご連絡させていただきますので少々お待ちくださいませ。");
+  });
+
+  // 浮遊ボタンメニュー切替
+  const fabIcon = document.querySelector('.fab-icon');
+  const fabMenu = document.querySelector('.fab-menu');
+
+  fabIcon.addEventListener('click', () => {
+    fabMenu.classList.toggle('show');
+  });
+  </script>
+</body>
+</html>
